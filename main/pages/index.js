@@ -12,6 +12,9 @@ import { getDatabase, ref, child, get, set, push } from "firebase/database";
 import Image from 'next/image'
 
 import $ from "jquery";
+// Discord 預約通知（Google Apps Script 網頁應用程式）
+const NOTIFY_URL ='https://script.google.com/macros/s/AKfycbwgQTlaPhVtJ-OznSTdB1_GxTYbAqxt5VxtVyrAigAYTkiCq6EFaieuvFECrebn5ya-/exec';
+const NOTIFY_TOKEN = 'nthuipta2303.5';
 
 export default function Home({ allPostsData }) {
   const [ID, setID] = useState("");
@@ -122,6 +125,14 @@ export default function Home({ allPostsData }) {
                 Data: Date,
                 Time: Time,
               }).then(() => {
+                 // 預約成功後通知 Discord（失敗也不影響預約）
+                fetch(NOTIFY_URL, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'text/plain' },
+                  body: JSON.stringify({ token: NOTIFY_TOKEN, date: Date }),
+                }).catch((err) => console.error('Discord 通知失敗', err));
+                
                 alert('傳送成功');
                 Check(Date);
               });
