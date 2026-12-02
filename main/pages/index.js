@@ -130,7 +130,7 @@ export default function Home({ allPostsData }) {
                   method: 'POST',
                   mode: 'no-cors',
                   headers: { 'Content-Type': 'text/plain' },
-                  body: JSON.stringify({ token: NOTIFY_TOKEN, date: key.split('|')[0], time: key.split('|')[1], type: 'cancel' }),
+                  body: JSON.stringify({ token: NOTIFY_TOKEN, date: Date, time: Time }),
                 }).catch((err) => console.error('Discord 通知失敗', err));
                 
                 alert('傳送成功');
